@@ -340,7 +340,7 @@ const retargetChains = (vrm, original, chains) => {
 
 export const updateGirlFromOriginal = (vrm, original, cameraZ = 24) => {
   if (!vrm?.humanoid || !original?.hips) return;
-  const sitBlend = THREE.MathUtils.smoothstep(cameraZ, 28, 52);
+  const sitBlend = THREE.MathUtils.smoothstep(cameraZ, 22, 40);
   retargetChains(vrm, original, BODY_CHAINS);
   ikLegsToOriginal(vrm, original);
   ikArmToHand(vrm, original, "left", sitBlend);
@@ -413,6 +413,25 @@ export const applySkinTone = (girl) => {
       if (!name.includes("skin") && !name.includes("facemouth")) return;
       mat.color?.set(SKIN_LIT);
       if (mat.shadeColorFactor) mat.shadeColorFactor.copy(SKIN_SHADE);
+      mat.needsUpdate = true;
+    });
+  });
+};
+
+const SHIRT_COLOR = new THREE.Color("#BFB9FA");
+const SHIRT_SHADE = new THREE.Color("#a8a1e8");
+
+export const applyShirt = (girl) => {
+  girl.traverse((child) => {
+    if (!child.isMesh) return;
+    const materials = Array.isArray(child.material) ? child.material : [child.material];
+    materials.forEach((mat) => {
+      if (!mat?.name) return;
+      const name = mat.name.toLowerCase();
+      if (!name.includes("tops")) return;
+      mat.color?.copy(SHIRT_COLOR);
+      if (mat.shadeColorFactor) mat.shadeColorFactor.copy(SHIRT_SHADE);
+      if ("shadeShiftFactor" in mat) mat.shadeShiftFactor = 0.35;
       mat.needsUpdate = true;
     });
   });
@@ -552,3 +571,4 @@ const paintPantsOnMap = (mat, uvAttr, pantIndices) => {
   painted.needsUpdate = true;
   mat.map = painted;
 };
+

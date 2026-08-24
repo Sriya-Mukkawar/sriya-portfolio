@@ -11,6 +11,7 @@ import {
   getPersonBox,
   applySkinTone,
   applyPants,
+  applyShirt,
   findOriginalSkeleton,
 } from "./poseGirl";
 
@@ -89,7 +90,7 @@ const setCharacter = (renderer, scene, camera) => {
         console.error("Girl model failed to load", err);
         return null;
       }),
-    ]).then(([deskGltf, girlGltf]) => {
+    ]).then(async ([deskGltf, girlGltf]) => {
       try {
       const root = new THREE.Group();
       root.name = "characterRoot";
@@ -103,6 +104,7 @@ const setCharacter = (renderer, scene, camera) => {
         hideOriginalPerson(desk);
         poseGirlSitting(vrm);
         applySkinTone(girlGltf.scene);
+        applyShirt(girlGltf.scene);
         try {
           applyPants(girlGltf.scene);
         } catch (err) {

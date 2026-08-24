@@ -28,11 +28,13 @@ export const handleHeadRotation = (
   lerp
 ) => {
   if (!headBone) return;
+  const mirrored = document.querySelector(".character-shift")?.classList.contains("is-mirrored");
+  const lookX = mirrored ? -mouseX : mouseX;
   if (window.scrollY < 200) {
     const maxRotation = Math.PI / 6;
     headBone.rotation.y = lerp(
       headBone.rotation.y,
-      mouseX * maxRotation,
+      lookX * maxRotation,
       interpolationY
     );
     const minRotationX = -0.3;

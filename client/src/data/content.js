@@ -8,52 +8,53 @@ export const content = {
     greeting: "Hey, I'm Sriya",
     description:
       "I build high-performance web and mobile applications with React, React Native, and Node.js — from product thinking to production.",
+    proof:
+      "I shipped Saloonify to the App Store and Google Play, and I build production apps at 21n.",
   },
   social: {
     email: "mukkawarsriya@gmail.com",
     location: "Hyderabad, India",
     github: "https://github.com/Sriya-Mukkawar",
     linkedin: "https://linkedin.com/in/sriyamukkawar",
+    resume: "/Sriya_Mukkawar_Resume.pdf",
   },
   about: {
     title: "About Me",
     description: [
-      "I’m a Full Stack Developer, building scalable web and mobile applications that solve real-world problems. I work across React, React Native, TypeScript, Node.js, GraphQL, SQL, and AWS, and I enjoy integrating AI into applications to make them smarter and more useful. I love turning ideas into products that people can actually use.",
+      "I’m a Full Stack Developer at 21n in Hyderabad. I don’t just talk about stacks — I have shipped products people can download. Saloonify and Saloonify Partner are live on the App Store and Google Play: a salon marketplace with bookings, staff, and walk-ins, built with React Native, TypeScript, Node.js, GraphQL, and AWS.",
+      "In 2024 I won JPMorgan Chase Code for Good, building software for Best Practices Foundation. I apprenticed at Qurinom Solutions on client-facing web apps, led outreach at Youth Red Cross, VIT Chennai, and graduated from VIT Chennai in CSE with a Cyber Physical Systems focus.",
+      "Day to day I work across React, React Native, TypeScript, Node.js, GraphQL, SQL, and AWS. I like taking a messy idea from the first sketch to something someone can tap on their phone.",
     ],
   },
   skills: {
     develop: {
-      title: "FULL-STACK",
-      description: "Web, APIs, and production systems",
+      title: "SHIPPED APPS",
+      description: "Saloonify, live on the stores",
       details:
-        "I design and ship end-to-end applications: React and TypeScript on the frontend, Node.js and GraphQL on the backend, SQL databases, and AWS for deployment. Focused on performance, reliability, and maintainable architecture.",
+        "I built and shipped Saloonify and Saloonify Partner — customer booking plus a salon-side app for staff, schedules, and walk-ins. React Native, TypeScript, Node.js, GraphQL, and AWS. Zero commission. Published on the App Store and Google Play.",
       tools: [
-        "React",
+        "React Native",
         "TypeScript",
         "Node.js",
         "GraphQL",
-        "Express",
-        "SQL",
         "AWS",
-        "REST APIs",
-        "MongoDB",
-        "Git",
+        "App Store",
+        "Google Play",
       ],
     },
     design: {
-      title: "MOBILE & PRODUCT",
-      description: "React Native apps and product craft",
+      title: "BUILT IN PRODUCTION",
+      description: "21n, JPMC, and side systems",
       details:
-        "I build React Native applications with polished interfaces, authentication, and real-world data flows. I like working close to product — turning messy problems into simple, fast experiences.",
+        "At 21n I ship web and mobile features that stay in production. I won JPMC Code for Good 2024 for an NGO tool, and I have also shipped NewsApp (NLP summaries), Kora (ceramic e-commerce), a personality-modeling AI engine, and an ETH deposit tracker.",
       tools: [
+        "React",
         "React Native",
-        "Expo",
-        "Tailwind CSS",
-        "Figma",
-        "Async Storage",
-        "Firebase",
-        "NLP",
+        "Node.js",
         "Python",
+        "NLP",
+        "GraphQL",
+        "SQL",
       ],
     },
   },
@@ -64,7 +65,7 @@ export const content = {
       period: "Present",
       location: "Hyderabad, India",
       description:
-        "Building web and mobile applications with React, React Native, Node.js, GraphQL, SQL, and AWS. Shipping sustainable, high-performance products from idea to production.",
+        "Shipping Saloonify and other web and mobile products with React, React Native, Node.js, GraphQL, SQL, and AWS — from idea to stores and production.",
     },
     {
       position: "Apprentice",

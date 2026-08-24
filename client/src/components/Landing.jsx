@@ -34,6 +34,7 @@ const Landing = () => {
             <h2>
               <div className="landing-h2-info">React · Node · TypeScript</div>
             </h2>
+            <p className="landing-proof">{content.developer.proof}</p>
           </div>
         </div>
         <img

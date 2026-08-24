@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
 import { content } from "../data/content";
-import { useLoading } from "../context/LoadingContext";
 
 const marqueeItems = Array.from({ length: 12 }, () => [
   content.developer.title,
@@ -10,20 +8,7 @@ const marqueeItems = Array.from({ length: 12 }, () => [
 ]).flat();
 
 const Loading = ({ percent }) => {
-  const { setIsLoading } = useLoading();
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (percent < 100) return undefined;
-    setReady(true);
-    const timer = setTimeout(() => setIsLoading(false), 1000);
-    return () => clearTimeout(timer);
-  }, [percent, setIsLoading]);
-
-  useEffect(() => {
-    const failsafe = setTimeout(() => setIsLoading(false), 5000);
-    return () => clearTimeout(failsafe);
-  }, [setIsLoading]);
+  const ready = percent >= 100;
 
   return (
     <div className="loader">

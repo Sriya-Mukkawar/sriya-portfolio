@@ -1140,17 +1140,54 @@ const useFluidCursor = () => {
  return radius;
  }
 
- function isOnForm(e) {
- const formSel = 'input, textarea, select, form';
+ function isOnContent(e) {
+ const allowFluid = e?.target?.closest?.('.work-section, .techstack-new, .career-section');
+ if (allowFluid) return false;
+
+ const skipSel = [
+ 'input',
+ 'textarea',
+ 'select',
+ 'form',
+ 'a',
+ 'button',
+ 'p',
+ 'h1',
+ 'h2',
+ 'h3',
+ 'h4',
+ 'h5',
+ 'h6',
+ 'li',
+ 'label',
+ 'article',
+ 'nav',
+ 'header',
+ '.landing-intro',
+ '.landing-info',
+ '.about-me',
+ '.what-copy',
+ '.what-card',
+ '.career-info-box',
+ '.contact-card',
+ '.contact-form',
+ '.contact-cta',
+ '.nav',
+ '.social-rail',
+ '.resume-float',
+ '.theme-toggle',
+ '.chip',
+ '.loader',
+ ].join(',');
  const active = document.activeElement;
- if (active && typeof active.closest === 'function' && active.closest(formSel)) {
+ if (active && typeof active.closest === 'function' && active.closest(skipSel)) {
  return true;
  }
- return Boolean(e?.target?.closest?.(formSel));
+ return Boolean(e?.target?.closest?.(skipSel));
  }
 
  window.addEventListener('mousedown', (e) => {
- if (isOnForm(e)) return;
+ if (isOnContent(e)) return;
  let pointer = pointers[0];
  let posX = scaleByPixelRatio(e.clientX);
  let posY = scaleByPixelRatio(e.clientY);
@@ -1160,7 +1197,7 @@ const useFluidCursor = () => {
 
  document.body.addEventListener('mousemove', function handleFirstMouseMove(e) {
  document.body.removeEventListener('mousemove', handleFirstMouseMove);
- if (isOnForm(e)) return;
+ if (isOnContent(e)) return;
  let pointer = pointers[0];
  let posX = scaleByPixelRatio(e.clientX);
  let posY = scaleByPixelRatio(e.clientY);
@@ -1171,7 +1208,7 @@ const useFluidCursor = () => {
  });
 
  window.addEventListener('mousemove', (e) => {
- if (isOnForm(e)) {
+ if (isOnContent(e)) {
  pointers[0].moved = false;
  return;
  }
@@ -1187,7 +1224,7 @@ const useFluidCursor = () => {
  'touchstart',
  function handleFirstTouchStart(e) {
  document.body.removeEventListener('touchstart', handleFirstTouchStart);
- if (isOnForm(e)) return;
+ if (isOnContent(e)) return;
  const touches = e.targetTouches;
  let pointer = pointers[0];
 
@@ -1202,7 +1239,7 @@ const useFluidCursor = () => {
  );
 
  window.addEventListener('touchstart', (e) => {
- if (isOnForm(e)) return;
+ if (isOnContent(e)) return;
  const touches = e.targetTouches;
  let pointer = pointers[0];
  for (let i = 0; i < touches.length; i++) {
@@ -1215,7 +1252,7 @@ const useFluidCursor = () => {
  window.addEventListener(
  'touchmove',
  (e) => {
- if (isOnForm(e)) {
+ if (isOnContent(e)) {
  pointers[0].moved = false;
  return;
  }

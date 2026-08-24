@@ -23,8 +23,8 @@ const Scene = () => {
 
     let cancelled = false;
     const rect = canvasDiv.current.getBoundingClientRect();
-    const width = Math.max(rect.width, window.innerWidth);
-    const height = Math.max(rect.height, window.innerHeight);
+    const width = Math.max(rect.width, 1);
+    const height = Math.max(rect.height, 1);
     const aspect = width / height;
     const scene = sceneRef.current;
 
@@ -73,15 +73,29 @@ const Scene = () => {
         screenLight = loadedCharacter.getObjectByName("screenlight") || null;
         light.turnOnLights();
         animations.startIntro();
-        window.addEventListener("resize", onResize);
+        window.addEventListener("resize", onWindowResize);
       })
       .catch((err) => {
         console.error(err);
       });
 
-    const onResize = () => {
+    const fitRenderer = () => {
+      if (!canvasDiv.current) return;
+      const box = canvasDiv.current.getBoundingClientRect();
+      const nextW = Math.max(box.width, 1);
+      const nextH = Math.max(box.height, 1);
+      renderer.setSize(nextW, nextH);
+      camera.aspect = nextW / nextH;
+      camera.updateProjectionMatrix();
+    };
+
+    const onWindowResize = () => {
+      fitRenderer();
       if (loadedCharacter) handleResize(renderer, camera, canvasDiv, loadedCharacter);
     };
+
+    const resizeObserver = new ResizeObserver(() => fitRenderer());
+    resizeObserver.observe(canvasDiv.current);
 
     let mouse = { x: 0, y: 0 };
     let interpolation = { x: 0.1, y: 0.2 };
@@ -147,7 +161,9 @@ const Scene = () => {
       }
       if (vrm) {
         vrm.humanoid.update();
-        vrm.lookAt?.update(delta);
+        if (window.scrollY < 200) {
+          vrm.lookAt?.update(delta);
+        }
         vrm.expressionManager?.update();
         vrm.nodeConstraintManager?.update();
         vrm.materials?.forEach((material) => material.update?.(delta));
@@ -160,7 +176,8 @@ const Scene = () => {
       cancelled = true;
       cancelAnimationFrame(frame);
       clearTimeout(debounce);
-      window.removeEventListener("resize", onResize);
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", onWindowResize);
       document.removeEventListener("mousemove", onMouseMove);
       landingDiv?.removeEventListener("touchstart", onTouchStart);
       landingDiv?.removeEventListener("touchend", onTouchEnd);
@@ -175,7 +192,7 @@ const Scene = () => {
   return (
     <div className="character-container">
       <div className="character-model">
-        <div className="character-shift" ref={canvasDiv}>
+        <div className="character-shift is-mirrored" ref={canvasDiv}>
           <div className="character-rim" />
           <div className="character-hover" ref={hoverDivRef} />
         </div>

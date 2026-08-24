@@ -50,9 +50,19 @@ const Contact = () => {
       <div className="container">
         <div className="contact-cta">
           <h3>Let’s build something.</h3>
-          <a className="cta-btn" href={`mailto:${content.social.email}`}>
-            Start a conversation →
-          </a>
+          <div className="contact-cta-row">
+            <a className="cta-btn" href={`mailto:${content.social.email}`}>
+              Start a conversation →
+            </a>
+            <a
+              className="cta-btn cta-btn-ghost"
+              href={content.social.resume}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View resume
+            </a>
+          </div>
         </div>
         <h2>{content.developer.fullName}</h2>
         <div className="contact-grid">
@@ -64,6 +74,12 @@ const Contact = () => {
             <div className="contact-row">
               <span>Location</span>
               <b>{content.social.location}</b>
+            </div>
+            <div className="contact-row">
+              <span>Resume</span>
+              <a href={content.social.resume} target="_blank" rel="noreferrer">
+                Download / view
+              </a>
             </div>
             <div className="contact-row">
               <span>GitHub</span>

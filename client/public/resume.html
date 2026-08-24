@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sriya Mukkawar — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --fg: #16141b;
+        --muted: #6f6a76;
+        --border: rgba(22, 20, 27, 0.12);
+        --accent: #6d54c7;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Geist, system-ui, sans-serif;
+        color: var(--fg);
+        background: #fff;
+        line-height: 1.5;
+      }
+      .page {
+        width: min(800px, calc(100% - 40px));
+        margin: 40px auto 64px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 32px;
+        letter-spacing: -0.04em;
+      }
+      .title { color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+      .meta, .meta a { color: var(--muted); font-size: 14px; }
+      .meta a { color: var(--fg); }
+      h2 {
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 28px 0 12px;
+      }
+      .job { margin-bottom: 18px; }
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .job b { font-size: 16px; }
+      .job span { color: var(--muted); font-size: 13px; }
+      p { margin: 6px 0 0; color: #3f3b45; }
+      ul { margin: 8px 0 0; padding-left: 18px; color: #3f3b45; }
+      .actions { margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .actions a, .actions button {
+        font: inherit;
+        border-radius: 999px;
+        padding: 10px 16px;
+        cursor: pointer;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--fg);
+      }
+      .actions .print {
+        background: var(--fg);
+        color: #fff;
+        border-color: var(--fg);
+      }
+      @media print {
+        .actions { display: none; }
+        .page { width: auto; margin: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div>
+          <h1>Sriya Mukkawar</h1>
+          <p class="title">Full Stack Developer</p>
+          <p class="meta">Hyderabad, India</p>
+        </div>
+        <div class="meta">
+          <div><a href="mailto:mukkawarsriya@gmail.com">mukkawarsriya@gmail.com</a></div>
+          <div><a href="https://github.com/Sriya-Mukkawar">github.com/Sriya-Mukkawar</a></div>
+          <div><a href="https://linkedin.com/in/sriyamukkawar">linkedin.com/in/sriyamukkawar</a></div>
+        </div>
+      </header>
+
+      <h2>Summary</h2>
+      <p>
+        Full Stack Developer at 21n. I ship production web and mobile apps with React,
+        React Native, TypeScript, Node.js, GraphQL, and AWS. Saloonify and Saloonify Partner
+        are live on the App Store and Google Play.
+      </p>
+
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="job-head">
+          <b>Full Stack Developer · 21n</b>
+          <span>Present · Hyderabad</span>
+        </div>
+        <p>
+          Shipping Saloonify and other web and mobile products with React, React Native,
+          Node.js, GraphQL, SQL, and AWS — from idea to stores and production.
+        </p>
+      </div>
+      <div class="job">
+        <div class="job-head">
+          <b>Apprentice · Qurinom Solutions</b>
+          <span>2024 · India</span>
+        </div>
+        <p>
+          Worked on full-stack features, learned production engineering practices, and
+          contributed to client-facing web applications.
+        </p>
+      </div>
+      <div class="job">
+        <div class="job-head">
+          <b>Code for Good Winner · JPMorgan Chase</b>
+          <span>2024 · Bangalore</span>
+        </div>
+        <p>
+          Won JPMC Code for Good 2024, building a tech solution for Best Practices Foundation.
+        </p>
+      </div>
+      <div class="job">
+        <div class="job-head">
+          <b>Outreach Team Lead · Youth Red Cross, VIT Chennai</b>
+          <span>2023 · Chennai</span>
+        </div>
+        <p>Led outreach initiatives and coordinated campus programs.</p>
+      </div>
+
+      <h2>Selected work</h2>
+      <ul>
+        <li><b>Saloonify / Saloonify Partner</b> — salon marketplace live on App Store and Google Play. React Native, TypeScript, Node.js, GraphQL, AWS.</li>
+        <li><b>NewsApp</b> — NLP summaries for news.</li>
+        <li><b>Kora</b> — ceramic e-commerce.</li>
+      </ul>
+
+      <h2>Education</h2>
+      <div class="job">
+        <div class="job-head">
+          <b>B.Tech CSE — Cyber Physical Systems · VIT Chennai</b>
+          <span>2021 · Chennai</span>
+        </div>
+      </div>
+
+      <h2>Skills</h2>
+      <p>
+        React, React Native, TypeScript, JavaScript, Node.js, GraphQL, Express, SQL,
+        MongoDB, AWS, Python, NLP, Git, Tailwind, Figma, Firebase, Expo.
+      </p>
+
+      <div class="actions">
+        <button class="print" type="button" onclick="window.print()">Print / Save PDF</button>
+        <a href="/">Back to portfolio</a>
+      </div>
+    </main>
+  </body>
+</html>

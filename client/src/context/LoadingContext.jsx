@@ -1,40 +1,45 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { createProgress } from "../hooks/progress";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const LoadingContext = createContext(null);
 
 export const LoadingProvider = ({ children }) => {
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(4);
   const [isLoading, setIsLoading] = useState(true);
-  const apiRef = useRef(null);
-
-  const bumpProgress = useCallback((value) => {
-    setProgress((prev) => Math.max(prev, value));
-  }, []);
 
   useEffect(() => {
-    const api = createProgress(bumpProgress);
-    apiRef.current = api;
-    return () => api.stop();
-  }, [bumpProgress]);
+    const started = Date.now();
+    const tick = setInterval(() => {
+      const next = Math.min(100, Math.round(((Date.now() - started) / 2200) * 100));
+      setProgress((prev) => Math.max(prev, next));
+      if (next >= 100) clearInterval(tick);
+    }, 40);
 
-  const finishLoadingAssets = useCallback(() => {
-    if (apiRef.current) {
-      return apiRef.current.loaded().finally(() => bumpProgress(100));
-    }
-    bumpProgress(100);
-    return Promise.resolve();
-  }, [bumpProgress]);
+    const hide = setTimeout(() => {
+      document.body.classList.remove("loading");
+      setProgress(100);
+      setIsLoading(false);
+    }, 2800);
+
+    const failsafe = setTimeout(() => {
+      document.body.classList.remove("loading");
+      setProgress(100);
+      setIsLoading(false);
+    }, 5000);
+
+    return () => {
+      clearInterval(tick);
+      clearTimeout(hide);
+      clearTimeout(failsafe);
+    };
+  }, []);
 
   const value = useMemo(
     () => ({
       progress,
-      setProgress: bumpProgress,
       isLoading,
       setIsLoading,
-      finishLoadingAssets,
     }),
-    [progress, isLoading, bumpProgress, finishLoadingAssets]
+    [progress, isLoading]
   );
 
   return (

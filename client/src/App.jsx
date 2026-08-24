@@ -1,10 +1,12 @@
 import { Component, lazy, Suspense, useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { LoadingProvider, useLoading } from "./context/LoadingContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import FluidCursor from "./components/FluidCursor";
 import Loading from "./components/Loading";
 import Navbar from "./components/Navbar";
 import SocialIcons from "./components/SocialIcons";
+import ResumeButton from "./components/ResumeButton";
 import Landing from "./components/Landing";
 import About from "./components/About";
 import WhatIDo from "./components/WhatIDo";
@@ -38,19 +40,22 @@ class CharacterErrorBoundary extends Component {
 }
 
 const App = () => (
-  <LoadingProvider>
-    <Portfolio />
-  </LoadingProvider>
+  <ThemeProvider>
+    <LoadingProvider>
+      <Portfolio />
+    </LoadingProvider>
+  </ThemeProvider>
 );
 
 const Portfolio = () => {
-  const { isLoading, progress, finishLoadingAssets } = useLoading();
-  const [showCharacter, setShowCharacter] = useState(
-    typeof window !== "undefined" ? window.innerWidth > 768 : false
-  );
+  const { isLoading, progress } = useLoading();
+  const [showCharacter, setShowCharacter] = useState(false);
+
+  if (typeof document !== "undefined") {
+    document.body.classList.toggle("loading", isLoading);
+  }
 
   useEffect(() => {
-    document.body.classList.toggle("loading", isLoading);
     document.title = content.developer.fullName;
     if (!isLoading) {
       requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -58,15 +63,20 @@ const Portfolio = () => {
   }, [isLoading]);
 
   useEffect(() => {
+    if (isLoading) {
+      setShowCharacter(false);
+      return;
+    }
+    const reveal = window.setTimeout(() => {
+      setShowCharacter(window.innerWidth > 768);
+    }, 120);
     const onResize = () => setShowCharacter(window.innerWidth > 768);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => finishLoadingAssets(), 1200);
-    return () => clearTimeout(timer);
-  }, [finishLoadingAssets]);
+    return () => {
+      window.clearTimeout(reveal);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [isLoading]);
 
   return (
     <>
@@ -74,6 +84,7 @@ const Portfolio = () => {
       {isLoading && <Loading percent={progress} />}
       <Navbar enabled={!isLoading} />
       <SocialIcons />
+      {!isLoading && <ResumeButton />}
       <main className="site">
         <Landing />
         <About />

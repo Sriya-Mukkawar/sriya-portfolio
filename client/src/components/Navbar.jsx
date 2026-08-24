@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { content } from "../data/content";
 import { startLenis, scrollToSection } from "../hooks/useSmoothScroll";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = ({ enabled }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -42,9 +43,12 @@ const Navbar = ({ enabled }) => {
           <a href={`mailto:${content.social.email}`}>{content.social.email}</a>
         </li>
       </ul>
-      <a className="nav-email" href={`mailto:${content.social.email}`}>
-        {content.social.email}
-      </a>
+      <div className="nav-end">
+        <ThemeToggle />
+        <a className="nav-email" href={`mailto:${content.social.email}`}>
+          {content.social.email}
+        </a>
+      </div>
       <button
         className={`nav-toggle${menuOpen ? " is-open" : ""}`}
         type="button"
