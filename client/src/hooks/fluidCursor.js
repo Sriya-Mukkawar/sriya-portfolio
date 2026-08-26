@@ -86,7 +86,7 @@ const useFluidCursor = () => {
  supportLinearFiltering = gl.getExtension('OES_texture_half_float_linear');
  }
 
- gl.clearColor(0.0, 0.0, 0.0, 1.0);
+ gl.clearColor(0.0, 0.0, 0.0, 0.0);
 
  const halfFloatTexType = isWebGL2
  ? gl.HALF_FLOAT
@@ -651,7 +651,7 @@ const useFluidCursor = () => {
  gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
  }
  if (clear) {
- gl.clearColor(0.0, 0.0, 0.0, 1.0);
+ gl.clearColor(0.0, 0.0, 0.0, 0.0);
  gl.clear(gl.COLOR_BUFFER_BIT);
  }
  gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
@@ -1076,6 +1076,11 @@ const useFluidCursor = () => {
  }
 
  function render(target) {
+ if (target == null) {
+ gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+ gl.clearColor(0.0, 0.0, 0.0, 0.0);
+ gl.clear(gl.COLOR_BUFFER_BIT);
+ }
  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
  gl.enable(gl.BLEND);
  drawDisplay(target);

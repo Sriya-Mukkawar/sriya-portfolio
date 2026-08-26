@@ -39,13 +39,15 @@ class CharacterErrorBoundary extends Component {
   }
 }
 
-const App = () => (
-  <ThemeProvider>
-    <LoadingProvider>
-      <Portfolio />
-    </LoadingProvider>
-  </ThemeProvider>
-);
+export default function App() {
+  return (
+    <ThemeProvider>
+      <LoadingProvider>
+        <Portfolio />
+      </LoadingProvider>
+    </ThemeProvider>
+  );
+}
 
 const Portfolio = () => {
   const { isLoading, progress } = useLoading();
@@ -106,4 +108,3 @@ const Portfolio = () => {
   );
 };
 
-export default App;

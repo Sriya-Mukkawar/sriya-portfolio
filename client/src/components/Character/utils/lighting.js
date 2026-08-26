@@ -36,10 +36,10 @@ const setLighting = (scene) => {
 
   function turnOnLights() {
     gsap.to(".character-rim", {
-      y: "55%",
       opacity: 1,
       delay: 0.2,
-      duration: 2,
+      duration: 1.8,
+      ease: "power2.out",
     });
   }
 

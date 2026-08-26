@@ -21,8 +21,8 @@ export const content = {
   about: {
     title: "About Me",
     description: [
-      "I’m a Full Stack Developer at 21n in Hyderabad. I don’t just talk about stacks — I have shipped products people can download. Saloonify and Saloonify Partner are live on the App Store and Google Play: a salon marketplace with bookings, staff, and walk-ins, built with React Native, TypeScript, Node.js, GraphQL, and AWS.",
-      "In 2024 I won JPMorgan Chase Code for Good, building software for Best Practices Foundation. I apprenticed at Qurinom Solutions on client-facing web apps, led outreach at Youth Red Cross, VIT Chennai, and graduated from VIT Chennai in CSE with a Cyber Physical Systems focus.",
+      "I’m a Full Stack Developer at 21n in Hyderabad. I don’t just talk about stacks - I have shipped products people can download. Saloonify and Saloonify Partner are live on the App Store and Google Play: a salon marketplace with bookings, staff, and walk-ins, built with React Native, TypeScript, Node.js, GraphQL, and AWS.",
+      "In 2024  I won JPMorgan Chase Code for Good, building software for Best Practices Foundation. I also worked as a Full Stack Engineer at Qurinom Solutions on client-facing web apps, led outreach at Youth Red Cross, VIT Chennai, and graduated from VIT Chennai in CSE with a Cyber Physical Systems focus.",
       "Day to day I work across React, React Native, TypeScript, Node.js, GraphQL, SQL, and AWS. I like taking a messy idea from the first sketch to something someone can tap on their phone.",
     ],
   },
@@ -68,7 +68,7 @@ export const content = {
         "Shipping Saloonify and other web and mobile products with React, React Native, Node.js, GraphQL, SQL, and AWS — from idea to stores and production.",
     },
     {
-      position: "Apprentice",
+      position: "Full Stack Engineer",
       company: "Qurinom Solutions",
       period: "2024",
       location: "India",

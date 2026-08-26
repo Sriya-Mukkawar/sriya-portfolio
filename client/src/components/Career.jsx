@@ -22,8 +22,13 @@ const Career = () => {
 
     timeline
       .fromTo(".career-timeline", { maxHeight: "0%" }, { maxHeight: "100%", duration: 1, ease: "none" }, 0)
-      .fromTo(".career-timeline", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0)
-      .fromTo(".career-info-box", { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.5 }, 0);
+      .fromTo(".career-timeline", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 0)
+      .fromTo(
+        ".career-info-box",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, stagger: 0.1, duration: 0.5, immediateRender: false },
+        0
+      );
 
     return () => {
       timeline.scrollTrigger?.kill();

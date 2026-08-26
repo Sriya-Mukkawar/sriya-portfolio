@@ -10,6 +10,10 @@
       content="Sriya Mukkawar — Full Stack Developer at 21n. Building high-performance web and mobile applications."
     />
     <title>Sriya Mukkawar</title>
+    <style>
+      html, body, #root { margin: 0; min-height: 100%; background: #ffffff; }
+      html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] #root { background: #121018; }
+    </style>
     <script>
       (function () {
         try {
@@ -20,13 +24,18 @@
           document.documentElement.setAttribute("data-theme", theme);
           document.documentElement.style.colorScheme = theme;
         } catch (e) {}
+        setTimeout(function () {
+          document.body && document.body.classList.remove("loading");
+        }, 1200);
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
   </head>
   <body>

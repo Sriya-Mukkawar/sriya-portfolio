@@ -3,34 +3,11 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 const LoadingContext = createContext(null);
 
 export const LoadingProvider = ({ children }) => {
-  const [progress, setProgress] = useState(4);
-  const [isLoading, setIsLoading] = useState(true);
+  const [progress] = useState(100);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    const started = Date.now();
-    const tick = setInterval(() => {
-      const next = Math.min(100, Math.round(((Date.now() - started) / 2200) * 100));
-      setProgress((prev) => Math.max(prev, next));
-      if (next >= 100) clearInterval(tick);
-    }, 40);
-
-    const hide = setTimeout(() => {
-      document.body.classList.remove("loading");
-      setProgress(100);
-      setIsLoading(false);
-    }, 2800);
-
-    const failsafe = setTimeout(() => {
-      document.body.classList.remove("loading");
-      setProgress(100);
-      setIsLoading(false);
-    }, 5000);
-
-    return () => {
-      clearInterval(tick);
-      clearTimeout(hide);
-      clearTimeout(failsafe);
-    };
+    document.body.classList.remove("loading");
   }, []);
 
   const value = useMemo(
