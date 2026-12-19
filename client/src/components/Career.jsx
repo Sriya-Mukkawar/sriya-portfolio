@@ -1,28 +1,52 @@
-import { useEffect } from "react";
-import { FiCpu, FiSmartphone, FiCode, FiAward, FiHeart, FiBookOpen } from "react-icons/fi";
+import { useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { content } from "../data/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const careerIcons = {
-  Yottix: FiCpu,
-  "21n": FiSmartphone,
-  "Qurinom Solutions": FiCode,
-  "JPMorgan Chase": FiAward,
-  "Youth Red Cross, VIT Chennai": FiHeart,
-  "VIT Chennai": FiBookOpen,
+const siteLogo = (domain) => [
+  `https://www.google.com/s2/favicons?domain=${domain}&sz=128`,
+  `https://${domain}/favicon.ico`,
+];
+
+const careerLogos = {
+  Yottix: siteLogo("www.yottix.com"),
+  "21n": ["https://github.com/21nCo.png?size=128"],
+  "Qurinom Solutions": siteLogo("www.qurinomsolutions.com"),
+  "JPMorgan Chase": siteLogo("www.jpmorganchase.com"),
+  "Youth Red Cross, VIT Chennai": siteLogo("indianredcross.org"),
+  "VIT Chennai": siteLogo("vit.ac.in"),
 };
 
 const yearLabel = (period) =>
   period.toLowerCase().includes("present") ? "NOW" : period.split(/[\s-]/)[0];
 
 const Company = ({ name }) => {
-  const Icon = careerIcons[name] || FiCode;
+  const [source, setSource] = useState(0);
+  const logo = careerLogos[name]?.[source];
   return (
     <h5>
-      <Icon aria-hidden="true" />
+      {logo && (
+        <img
+          src={logo}
+          alt=""
+          width="32"
+          height="32"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setSource(source + 1)}
+          style={{
+            flex: "none",
+            objectFit: "contain",
+            boxSizing: "border-box",
+            background: "#fff",
+            padding: 3,
+            borderRadius: 7,
+            border: "1px solid var(--border)",
+          }}
+        />
+      )}
       {name}
     </h5>
   );

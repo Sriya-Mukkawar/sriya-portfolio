@@ -108,8 +108,14 @@ img {
 .fluid-cursor {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  /* Above section backgrounds, below navigation and floating controls. */
+  z-index: 15;
   pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="dark"] .fluid-cursor {
+  mix-blend-mode: screen;
 }
 
 .fluid-cursor canvas {

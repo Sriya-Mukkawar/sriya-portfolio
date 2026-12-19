@@ -8,7 +8,7 @@ const FluidCursor = () => {
   useEffect(() => {
     if (isLoading) return;
     try {
-      initFluidCursor();
+      return initFluidCursor();
     } catch (err) {
       console.error("Fluid cursor failed to start", err);
     }

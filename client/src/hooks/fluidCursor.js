@@ -917,6 +917,7 @@ const useFluidCursor = () => {
  let lastUpdateTime = Date.now();
  let colorUpdateTimer = 0.0;
 
+ let frame;
  function update() {
  const dt = calcDeltaTime();
  // console.log(dt)
@@ -925,7 +926,7 @@ const useFluidCursor = () => {
  applyInputs();
  step(dt);
  render(null);
- requestAnimationFrame(update);
+ frame = requestAnimationFrame(update);
  }
 
  function calcDeltaTime() {
@@ -1145,141 +1146,47 @@ const useFluidCursor = () => {
  return radius;
  }
 
- function isOnContent(e) {
- const allowFluid = e?.target?.closest?.('.work-section, .techstack-new, .career-section');
- if (allowFluid) return false;
+ const events = new AbortController();
+ const options = { passive: true, signal: events.signal };
+ const pointer = pointers[0];
+ const controls = 'input, textarea, select, [contenteditable="true"], nav, header, .social-rail, .resume-float, .theme-toggle, .loader';
+ let tracking = false;
 
- const skipSel = [
- 'input',
- 'textarea',
- 'select',
- 'form',
- 'a',
- 'button',
- 'p',
- 'h1',
- 'h2',
- 'h3',
- 'h4',
- 'h5',
- 'h6',
- 'li',
- 'label',
- 'article',
- 'nav',
- 'header',
- '.landing-intro',
- '.landing-info',
- '.about-me',
- '.what-copy',
- '.what-card',
- '.career-info-box',
- '.contact-card',
- '.contact-form',
- '.contact-cta',
- '.nav',
- '.social-rail',
- '.resume-float',
- '.theme-toggle',
- '.chip',
- '.loader',
- ].join(',');
- const active = document.activeElement;
- if (active && typeof active.closest === 'function' && active.closest(skipSel)) {
- return true;
- }
- return Boolean(e?.target?.closest?.(skipSel));
- }
-
- window.addEventListener('mousedown', (e) => {
- if (isOnContent(e)) return;
- let pointer = pointers[0];
- let posX = scaleByPixelRatio(e.clientX);
- let posY = scaleByPixelRatio(e.clientY);
- updatePointerDownData(pointer, -1, posX, posY);
- clickSplat(pointer);
- });
-
- document.body.addEventListener('mousemove', function handleFirstMouseMove(e) {
- document.body.removeEventListener('mousemove', handleFirstMouseMove);
- if (isOnContent(e)) return;
- let pointer = pointers[0];
- let posX = scaleByPixelRatio(e.clientX);
- let posY = scaleByPixelRatio(e.clientY);
- let color = generateColor();
-
- update();
- updatePointerMoveData(pointer, posX, posY, color);
- });
-
- window.addEventListener('mousemove', (e) => {
- if (isOnContent(e)) {
- pointers[0].moved = false;
+ function trackPointer(event) {
+ if (!event.isPrimary) return;
+ if (event.target?.closest?.(controls)) {
+ tracking = false;
+ pointer.moved = false;
  return;
  }
- let pointer = pointers[0];
- let posX = scaleByPixelRatio(e.clientX);
- let posY = scaleByPixelRatio(e.clientY);
- let color = pointer.color;
-
- updatePointerMoveData(pointer, posX, posY, color);
- });
-
- document.body.addEventListener(
- 'touchstart',
- function handleFirstTouchStart(e) {
- document.body.removeEventListener('touchstart', handleFirstTouchStart);
- if (isOnContent(e)) return;
- const touches = e.targetTouches;
- let pointer = pointers[0];
-
- for (let i = 0; i < touches.length; i++) {
- let posX = scaleByPixelRatio(touches[i].clientX);
- let posY = scaleByPixelRatio(touches[i].clientY);
-
- update();
- updatePointerDownData(pointer, touches[i].identifier, posX, posY);
+ const x = scaleByPixelRatio(event.clientX);
+ const y = scaleByPixelRatio(event.clientY);
+ if (!tracking || event.type === 'pointerdown') {
+ updatePointerDownData(pointer, event.pointerId, x, y);
+ tracking = true;
+ if (frame === undefined) update();
+ if (event.type === 'pointerdown' && event.pointerType === 'mouse') clickSplat(pointer);
+ } else {
+ updatePointerMoveData(pointer, x, y, pointer.color);
  }
  }
- );
 
- window.addEventListener('touchstart', (e) => {
- if (isOnContent(e)) return;
- const touches = e.targetTouches;
- let pointer = pointers[0];
- for (let i = 0; i < touches.length; i++) {
- let posX = scaleByPixelRatio(touches[i].clientX);
- let posY = scaleByPixelRatio(touches[i].clientY);
- updatePointerDownData(pointer, touches[i].identifier, posX, posY);
- }
- });
-
- window.addEventListener(
- 'touchmove',
- (e) => {
- if (isOnContent(e)) {
- pointers[0].moved = false;
- return;
- }
- const touches = e.targetTouches;
- let pointer = pointers[0];
- for (let i = 0; i < touches.length; i++) {
- let posX = scaleByPixelRatio(touches[i].clientX);
- let posY = scaleByPixelRatio(touches[i].clientY);
- updatePointerMoveData(pointer, posX, posY, pointer.color);
- }
- },
- false
- );
-
- window.addEventListener('touchend', (e) => {
- const touches = e.changedTouches;
- let pointer = pointers[0];
-
- for (let i = 0; i < touches.length; i++) {
+ function endPointer(event) {
+ if (!event.isPrimary) return;
  updatePointerUpData(pointer);
+ tracking = false;
  }
- });
+
+ window.addEventListener('pointerdown', trackPointer, options);
+ window.addEventListener('pointermove', trackPointer, options);
+ window.addEventListener('pointerup', endPointer, options);
+ window.addEventListener('pointercancel', endPointer, options);
+ document.documentElement.addEventListener('pointerleave', endPointer, options);
+
+ return () => {
+ events.abort();
+ if (frame !== undefined) cancelAnimationFrame(frame);
+ };
 
  function updatePointerDownData(pointer, id, posX, posY) {
  pointer.id = id;
