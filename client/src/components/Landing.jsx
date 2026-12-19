@@ -1,7 +1,7 @@
 import { content } from "../data/content";
 import { scrollToSection } from "../hooks/useSmoothScroll";
 
-const Landing = () => {
+const Landing = ({ children }) => {
   const parts = content.developer.fullName.split(" ");
   const firstName = parts[0] || content.developer.name;
   const lastName = parts.slice(1).join(" ");
@@ -28,20 +28,16 @@ const Landing = () => {
           <div className="landing-info-inner">
             <h3>A</h3>
             <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Full Stack</div>
-              <div>Developer</div>
+              <div className="landing-h2-1">Gen AI</div>
+              <div>Engineer</div>
             </h2>
             <h2>
-              <div className="landing-h2-info">React · Node · TypeScript</div>
+              <div className="landing-h2-info">Python · React · Node.js</div>
             </h2>
             <p className="landing-proof">{content.developer.proof}</p>
           </div>
         </div>
-        <img
-          className="mobile-portrait"
-          src="https://avatars.githubusercontent.com/u/121482782?v=4"
-          alt={content.developer.fullName}
-        />
+        {children}
         <div className="chips landing-chips">
           {content.chips.map((chip) => (
             <button

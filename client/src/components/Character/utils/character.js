@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { DRACOLoader, GLTFLoader } from "three-stdlib";
 import { GLTFLoader as ThreeGLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
-import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 import { decryptFile } from "./decrypt";
 import {
   hideOriginalPerson,
@@ -140,9 +139,6 @@ const setCharacter = (renderer, scene, camera) => {
       const footL = root.getObjectByName("foot.L") || root.getObjectByName("footL");
       if (footR) footR.position.y = 3.36;
       if (footL) footL.position.y = 3.36;
-
-      setCharTimeline(root, camera);
-      setAllTimeline();
 
       return {
         scene: root,

@@ -1,3 +1,4 @@
+import { FaAws } from "react-icons/fa";
 import { content } from "../data/content";
 
 const TechStack = () => (
@@ -16,7 +17,11 @@ const TechStack = () => (
                 className="techstack-item"
                 title={tech.name}
               >
-                <img src={tech.icon} alt="" loading="lazy" decoding="async" />
+                {tech.name === "AWS" ? (
+                  <FaAws aria-hidden="true" color="var(--text)" />
+                ) : (
+                  <img src={tech.icon} alt="" loading="lazy" decoding="async" />
+                )}
                 <span>{tech.name}</span>
               </a>
             ))}

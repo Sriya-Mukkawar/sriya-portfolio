@@ -3,13 +3,13 @@ export const content = {
     name: "Sriya",
     fullName: "Sriya Mukkawar",
     initials: "SM",
-    title: "Full Stack Developer",
-    subtitle: "Full Stack Developer @ 21n",
+    title: "Gen AI Engineer",
+    subtitle: "Gen AI Engineer @ Yottix",
     greeting: "Hey, I'm Sriya",
     description:
       "I build high-performance web and mobile applications with React, React Native, and Node.js — from product thinking to production.",
     proof:
-      "I shipped Saloonify to the App Store and Google Play, and I build production apps at 21n.",
+      "I build AI tools at Yottix. Previously, I shipped Saloonify to the App Store and Google Play.",
   },
   social: {
     email: "mukkawarsriya@gmail.com",
@@ -21,9 +21,9 @@ export const content = {
   about: {
     title: "About Me",
     description: [
-      "I’m a Full Stack Developer at 21n in Hyderabad. I don’t just talk about stacks - I have shipped products people can download. Saloonify and Saloonify Partner are live on the App Store and Google Play: a salon marketplace with bookings, staff, and walk-ins, built with React Native, TypeScript, Node.js, GraphQL, and AWS.",
-      "In 2024  I won JPMorgan Chase Code for Good, building software for Best Practices Foundation. I also worked as a Full Stack Engineer at Qurinom Solutions on client-facing web apps, led outreach at Youth Red Cross, VIT Chennai, and graduated from VIT Chennai in CSE with a Cyber Physical Systems focus.",
-      "Day to day I work across React, React Native, TypeScript, Node.js, GraphQL, SQL, and AWS. I like taking a messy idea from the first sketch to something someone can tap on their phone.",
+      "I’m a Gen AI Engineer at Yottix, where I work on speech recognition and AI prototypes. At 21n, I built mobile apps for salon customers and staff. Saloonify and Saloonify Partner are live on the App Store and Google Play: a salon marketplace with bookings, staff, and walk-ins, built with React Native, TypeScript, Node.js, GraphQL, and AWS.",
+      "In 2024 I won JPMorgan Chase Code for Good, building software for Best Practices Foundation. I also worked as a Full Stack Engineer at Qurinom Solutions on client-facing web apps, led outreach at Youth Red Cross, VIT Chennai, and graduated from VIT Chennai in CSE with a Cyber Physical Systems focus.",
+      "I work with Python, React, React Native, TypeScript, Node.js, GraphQL, SQL, and AWS. I like taking a messy idea from the first sketch to something someone can tap on their phone.",
     ],
   },
   skills: {
@@ -46,7 +46,7 @@ export const content = {
       title: "BUILT IN PRODUCTION",
       description: "21n, JPMC, and side systems",
       details:
-        "At 21n I ship web and mobile features that stay in production. I won JPMC Code for Good 2024 for an NGO tool, and I have also shipped NewsApp (NLP summaries), Kora (ceramic e-commerce), a personality-modeling AI engine, and an ETH deposit tracker.",
+        "At 21n I shipped web and mobile features that stay in production. I won JPMC Code for Good 2024 for an NGO tool, and I have also shipped NewsApp (NLP summaries), Kora (ceramic e-commerce), a personality-modeling AI engine, and an ETH deposit tracker.",
       tools: [
         "React",
         "React Native",
@@ -60,12 +60,19 @@ export const content = {
   },
   experiences: [
     {
+      position: "Gen AI Engineer",
+      company: "Yottix",
+      period: "Present",
+      description:
+        "I’m testing how well speech models transcribe doctor–patient conversations in Indian languages. I compare transcripts with reference text and measure how long each model takes to process the audio.",
+    },
+    {
       position: "Full Stack Developer",
       company: "21n",
-      period: "Present",
+      period: "2026",
       location: "Hyderabad, India",
       description:
-        "Shipping Saloonify and other web and mobile products with React, React Native, Node.js, GraphQL, SQL, and AWS — from idea to stores and production.",
+        "Built and shipped both Saloonify apps with React Native, Node.js and GraphQL. I also prototyped offline dictation and an AI assistant for Gmail.",
     },
     {
       position: "Full Stack Engineer",
@@ -196,7 +203,7 @@ export const content = {
       { name: "GraphQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg", url: "https://graphql.org" },
       { name: "SQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", url: "https://www.postgresql.org" },
       { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", url: "https://mongodb.com" },
-      { name: "AWS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", url: "https://aws.amazon.com" },
+      { name: "AWS", url: "https://aws.amazon.com" },
       { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", url: "https://git-scm.com" },
     ],
     [

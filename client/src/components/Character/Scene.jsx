@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
-import handleResize from "./utils/resizeUtils";
+import gsap from "gsap";
+import { setCharTimeline } from "../utils/GsapScroll";
 import {
   handleMouseMove,
   handleTouchEnd,
@@ -12,13 +13,13 @@ import {
 import setAnimations from "./utils/animationUtils";
 import { findHeadBone, updateGirlFromOriginal, snapGirlToOriginal } from "./utils/poseGirl";
 
-const Scene = () => {
+const Scene = ({ loading, fallback }) => {
+  const [status, setStatus] = useState("loading");
   const canvasDiv = useRef(null);
   const hoverDivRef = useRef(null);
   const sceneRef = useRef(new THREE.Scene());
 
   useEffect(() => {
-    if (window.innerWidth <= 768) return;
     if (!canvasDiv.current) return;
 
     let cancelled = false;
@@ -36,6 +37,7 @@ const Scene = () => {
         powerPreference: "high-performance",
       });
     } catch (err) {
+      setStatus("failed");
       console.error("WebGL failed to start", err);
       return;
     }
@@ -61,6 +63,7 @@ const Scene = () => {
     const light = setLighting(scene);
     const { loadCharacter } = setCharacter(renderer, scene, camera);
 
+    const media = gsap.matchMedia();
     loadCharacter()
       .then((gltf) => {
         if (cancelled || !gltf) return;
@@ -74,9 +77,13 @@ const Scene = () => {
         screenLight = loadedCharacter.getObjectByName("screenlight") || null;
         light.turnOnLights();
         animations.startIntro();
-        window.addEventListener("resize", onWindowResize);
+        media.add({ desktop: "(min-width: 1025px)", all: "all" }, () => {
+          setCharTimeline(loadedCharacter, camera);
+        });
+        setStatus("ready");
       })
       .catch((err) => {
+        if (!cancelled) setStatus("failed");
         console.error(err);
       });
 
@@ -90,11 +97,6 @@ const Scene = () => {
       camera.updateProjectionMatrix();
     };
 
-    const onWindowResize = () => {
-      fitRenderer();
-      if (loadedCharacter) handleResize(renderer, camera, canvasDiv, loadedCharacter);
-    };
-
     const resizeObserver = new ResizeObserver(() => fitRenderer());
     resizeObserver.observe(canvasDiv.current);
 
@@ -106,16 +108,10 @@ const Scene = () => {
       });
     };
 
-    let debounce;
-    const onTouchStart = (event) => {
-      const element = event.target;
-      debounce = setTimeout(() => {
-        element?.addEventListener("touchmove", (e) =>
-          handleTouchMove(e, (x, y) => {
-            mouse = { x, y };
-          })
-        );
-      }, 200);
+    const onTouchMove = (event) => {
+      handleTouchMove(event, (x, y) => {
+        mouse = { x, y };
+      });
     };
     const onTouchEnd = () => {
       handleTouchEnd((x, y, interpolationX, interpolationY) => {
@@ -126,7 +122,7 @@ const Scene = () => {
 
     document.addEventListener("mousemove", onMouseMove);
     const landingDiv = document.getElementById("landingDiv");
-    landingDiv?.addEventListener("touchstart", onTouchStart);
+    landingDiv?.addEventListener("touchmove", onTouchMove);
     landingDiv?.addEventListener("touchend", onTouchEnd);
 
     let frame = 0;
@@ -176,11 +172,10 @@ const Scene = () => {
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
-      clearTimeout(debounce);
+      media.revert();
       resizeObserver.disconnect();
-      window.removeEventListener("resize", onWindowResize);
       document.removeEventListener("mousemove", onMouseMove);
-      landingDiv?.removeEventListener("touchstart", onTouchStart);
+      landingDiv?.removeEventListener("touchmove", onTouchMove);
       landingDiv?.removeEventListener("touchend", onTouchEnd);
       scene.clear();
       renderer.dispose();
@@ -191,14 +186,14 @@ const Scene = () => {
   }, []);
 
   return (
-    <div className="character-container">
-      <div className="character-model">
-        <div className="character-shift is-mirrored" ref={canvasDiv}>
-          <div className="character-rim" />
-          <div className="character-hover" ref={hoverDivRef} />
-        </div>
+    <>
+      {status === "loading" && loading}
+      {status === "failed" && fallback}
+      <div className="character-shift is-mirrored" ref={canvasDiv} hidden={status === "failed"}>
+        <div className="character-rim" />
+        <div className="character-hover" ref={hoverDivRef} />
       </div>
-    </div>
+    </>
   );
 };
 

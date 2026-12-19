@@ -1,12 +1,32 @@
 import { useEffect } from "react";
+import { FiCpu, FiSmartphone, FiCode, FiAward, FiHeart, FiBookOpen } from "react-icons/fi";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { content } from "../data/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const careerIcons = {
+  Yottix: FiCpu,
+  "21n": FiSmartphone,
+  "Qurinom Solutions": FiCode,
+  "JPMorgan Chase": FiAward,
+  "Youth Red Cross, VIT Chennai": FiHeart,
+  "VIT Chennai": FiBookOpen,
+};
+
 const yearLabel = (period) =>
   period.toLowerCase().includes("present") ? "NOW" : period.split(/[\s-]/)[0];
+
+const Company = ({ name }) => {
+  const Icon = careerIcons[name] || FiCode;
+  return (
+    <h5>
+      <Icon aria-hidden="true" />
+      {name}
+    </h5>
+  );
+};
 
 const Career = () => {
   useEffect(() => {
@@ -53,7 +73,7 @@ const Career = () => {
               <div className="career-info-in">
                 <div className="career-role">
                   <h4>{exp.position}</h4>
-                  <h5>{exp.company}</h5>
+                  <Company name={exp.company} />
                 </div>
                 <h3>{yearLabel(exp.period)}</h3>
               </div>

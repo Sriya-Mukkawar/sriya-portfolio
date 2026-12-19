@@ -4,34 +4,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export function setCharTimeline(character, camera) {
-  const tl1 = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".landing-section",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-      invalidateOnRefresh: true,
-    },
-  });
-  const tl2 = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".about-section",
-      start: "center 55%",
-      end: "bottom top",
-      scrub: true,
-      invalidateOnRefresh: true,
-    },
-  });
-  const tl3 = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".whatIDO",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-      invalidateOnRefresh: true,
-    },
-  });
-
   let screenLight;
   let monitor;
   const monitorParts = [];
@@ -63,6 +35,34 @@ export function setCharTimeline(character, camera) {
     character?.getObjectByName("J_Bip_C_Neck");
 
   if (window.innerWidth > 1024 && character) {
+    const tl1 = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".landing-section",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
+    const tl2 = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".about-section",
+        start: "center 55%",
+        end: "bottom top",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
+    const tl3 = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".whatIDO",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
+
     character.scale.set(1, 1, 1);
     gsap.set(character.rotation, { x: 0, y: 0, z: 0 });
     gsap.set(".character-model", { x: 0, y: 0, autoAlpha: 1 });
@@ -136,8 +136,4 @@ export function setCharTimeline(character, camera) {
     character.userData.typingTarget = 0;
     ScrollTrigger.refresh();
   }
-}
-
-export function setAllTimeline() {
-  ScrollTrigger.refresh();
 }

@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useState } from "react";
+import { Component, lazy, Suspense, useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { LoadingProvider, useLoading } from "./context/LoadingContext";
 import { ThemeProvider } from "./context/ThemeContext";
@@ -19,6 +19,14 @@ import { content } from "./data/content";
 
 const CharacterScene = lazy(() => import("./components/Character/Scene"));
 
+const CharacterLoading = () => (
+  <span className="character-loading" role="status">loading character...</span>
+);
+
+const CharacterPortrait = () => (
+  <img className="character-portrait" src="/character-girl.png" alt="" />
+);
+
 class CharacterErrorBoundary extends Component {
   constructor(props) {
     super(props);
@@ -34,7 +42,7 @@ class CharacterErrorBoundary extends Component {
   }
 
   render() {
-    if (this.state.hasError) return null;
+    if (this.state.hasError) return <CharacterPortrait />;
     return this.props.children;
   }
 }
@@ -51,7 +59,6 @@ export default function App() {
 
 const Portfolio = () => {
   const { isLoading, progress } = useLoading();
-  const [showCharacter, setShowCharacter] = useState(false);
 
   if (typeof document !== "undefined") {
     document.body.classList.toggle("loading", isLoading);
@@ -64,22 +71,6 @@ const Portfolio = () => {
     }
   }, [isLoading]);
 
-  useEffect(() => {
-    if (isLoading) {
-      setShowCharacter(false);
-      return;
-    }
-    const reveal = window.setTimeout(() => {
-      setShowCharacter(window.innerWidth > 768);
-    }, 120);
-    const onResize = () => setShowCharacter(window.innerWidth > 768);
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.clearTimeout(reveal);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [isLoading]);
-
   return (
     <>
       <FluidCursor />
@@ -88,7 +79,19 @@ const Portfolio = () => {
       <SocialIcons />
       {!isLoading && <ResumeButton />}
       <main className="site">
-        <Landing />
+        <Landing>
+          <div className="character-container">
+            <div className="character-model">
+              {!isLoading && (
+                <CharacterErrorBoundary>
+                  <Suspense fallback={<CharacterLoading />}>
+                    <CharacterScene loading={<CharacterLoading />} fallback={<CharacterPortrait />} />
+                  </Suspense>
+                </CharacterErrorBoundary>
+              )}
+            </div>
+          </div>
+        </Landing>
         <About />
         <WhatIDo />
         <Career />
@@ -97,13 +100,6 @@ const Portfolio = () => {
         <Contact />
         <Footer />
       </main>
-      {showCharacter && !isLoading && (
-        <CharacterErrorBoundary>
-          <Suspense fallback={null}>
-            <CharacterScene />
-          </Suspense>
-        </CharacterErrorBoundary>
-      )}
     </>
   );
 };
