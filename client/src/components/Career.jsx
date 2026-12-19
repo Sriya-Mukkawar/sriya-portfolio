@@ -11,7 +11,6 @@ const siteLogo = (domain) => [
 ];
 
 const careerLogos = {
-  Yottix: siteLogo("www.yottix.com"),
   "21n": ["https://github.com/21nCo.png?size=128"],
   "Qurinom Solutions": siteLogo("www.qurinomsolutions.com"),
   "JPMorgan Chase": siteLogo("www.jpmorganchase.com"),
@@ -27,24 +26,18 @@ const Company = ({ name }) => {
   const logo = careerLogos[name]?.[source];
   return (
     <h5>
-      {logo && (
+      {name === "Yottix" ? (
+        <svg className="career-logo" viewBox="0 0 187 192" fill="currentColor" aria-hidden="true">
+          <path d="M0 96H47L66 115 47 143Z M151 0H187L74 192H37Z" />
+        </svg>
+      ) : logo && (
         <img
           src={logo}
           alt=""
-          width="32"
-          height="32"
+          className="career-logo"
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setSource(source + 1)}
-          style={{
-            flex: "none",
-            objectFit: "contain",
-            boxSizing: "border-box",
-            background: "#fff",
-            padding: 3,
-            borderRadius: 7,
-            border: "1px solid var(--border)",
-          }}
         />
       )}
       {name}

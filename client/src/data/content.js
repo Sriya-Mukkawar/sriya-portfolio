@@ -9,7 +9,7 @@ export const content = {
     description:
       "I build high-performance web and mobile applications with React, React Native, and Node.js — from product thinking to production.",
     proof:
-      "I build AI tools at Yottix. Previously, I shipped Saloonify to the App Store and Google Play.",
+      "I build AI workflows and integrations at Yottix. Previously, I shipped Saloonify to the App Store and Google Play.",
   },
   social: {
     email: "mukkawarsriya@gmail.com",
@@ -21,7 +21,7 @@ export const content = {
   about: {
     title: "About Me",
     description: [
-      "I’m a Gen AI Engineer at Yottix, where I work on speech recognition and AI prototypes. At 21n, I built mobile apps for salon customers and staff. Saloonify and Saloonify Partner are live on the App Store and Google Play: a salon marketplace with bookings, staff, and walk-ins, built with React Native, TypeScript, Node.js, GraphQL, and AWS.",
+      "I’m a Gen AI Engineer at Yottix, where I connect AI models with the tools people already use. At 21n, I built mobile apps for salon customers and staff. Saloonify and Saloonify Partner are live on the App Store and Google Play: a salon marketplace with bookings, staff, and walk-ins, built with React Native, TypeScript, Node.js, GraphQL, and AWS.",
       "In 2024 I won JPMorgan Chase Code for Good, building software for Best Practices Foundation. I also worked as a Full Stack Engineer at Qurinom Solutions on client-facing web apps, led outreach at Youth Red Cross, VIT Chennai, and graduated from VIT Chennai in CSE with a Cyber Physical Systems focus.",
       "I work with Python, React, React Native, TypeScript, Node.js, GraphQL, SQL, and AWS. I like taking a messy idea from the first sketch to something someone can tap on their phone.",
     ],
@@ -64,7 +64,7 @@ export const content = {
       company: "Yottix",
       period: "Present",
       description:
-        "I’m testing how well speech models transcribe doctor–patient conversations in Indian languages. I compare transcripts with reference text and measure how long each model takes to process the audio.",
+        "I build and test AI workflows that connect generative models to applications through APIs. I prototype integrations, check how they handle different inputs, and refine the results.",
     },
     {
       position: "Full Stack Developer",
@@ -72,7 +72,7 @@ export const content = {
       period: "2026",
       location: "Hyderabad, India",
       description:
-        "Built and shipped both Saloonify apps with React Native, Node.js and GraphQL. I also prototyped offline dictation and an AI assistant for Gmail.",
+        "Built and shipped both Saloonify apps with React Native, Node.js and GraphQL. I also prototyped a Gmail assistant that summarizes emails and flags urgent messages.",
     },
     {
       position: "Full Stack Engineer",

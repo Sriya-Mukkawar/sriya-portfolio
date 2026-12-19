@@ -877,9 +877,12 @@ h2.landing-info-h2 {
   margin: 0;
 }
 
-.career-info h5 svg {
+.career-logo {
   flex: none;
-  font-size: 1.15em;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  color: var(--fg);
 }
 
 .career-info h5 {
